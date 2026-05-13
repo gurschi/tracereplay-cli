@@ -1,0 +1,9 @@
+[project]
+name = "tracereplay-cli"
+version = "0.1.0"
+description = "Replay failed HTTP traces from a JSONL log under a capped retry budget"
+authors = [{ name = "Wyatt Walker" }]
+requires-python = ">=3.10"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
