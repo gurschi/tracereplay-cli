@@ -53,6 +53,11 @@ class RetryBudgetTest(unittest.TestCase):
     def test_clamp_ceiling(self):
         self.assertEqual(clamp_retries(99), 8)
 
+    def test_budget_zero_means_single_attempt(self):
+        result = replay_record(make_record(503), max_retries=0)
+        self.assertEqual(result.attempts, 1)
+        self.assertEqual(result.outcome, "exhausted")
+
 
 class JsonlTest(unittest.TestCase):
     def test_blank_lines_skipped(self):
